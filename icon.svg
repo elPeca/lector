@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="l" x1="0" x2="1"><stop offset="0" stop-color="#f7f4ec"/><stop offset=".75" stop-color="#f2eee3"/><stop offset="1" stop-color="#cfc8b8"/></linearGradient>
+    <linearGradient id="r" x1="0" x2="1"><stop offset="0" stop-color="#cfc8b8"/><stop offset=".25" stop-color="#f2eee3"/><stop offset="1" stop-color="#fbf9f3"/></linearGradient>
+  </defs>
+  <rect width="512" height="512" fill="#262624"/>
+  <!-- tapas -->
+  <path d="M58 160 L58 394 C130 372 200 378 256 412 C312 378 382 372 454 394 L454 160 Z" fill="#8f897c"/>
+  <!-- páginas abiertas -->
+  <path d="M256 160 C208 122 140 116 78 136 L78 368 C140 350 208 356 256 392 Z" fill="url(#l)"/>
+  <path d="M256 160 C304 122 372 116 434 136 L434 368 C372 350 304 356 256 392 Z" fill="url(#r)"/>
+  <!-- hoja que se está pasando -->
+  <path d="M256 160 C268 112 312 80 376 78 C350 140 346 220 360 304 C316 312 280 340 256 392 Z" fill="#fffdf7" stroke="#b5ae9e" stroke-width="3" stroke-linejoin="round"/>
+  <!-- texto -->
+  <g fill="none" stroke="#8f897c" stroke-width="9" stroke-linecap="round">
+    <path d="M110 184 C145 176 185 180 222 196"/>
+    <path d="M110 224 C145 216 185 220 222 236"/>
+    <path d="M110 264 C145 256 185 260 222 276"/>
+    <path d="M110 304 C135 298 155 299 176 303"/>
+  </g>
+  <!-- marcapáginas -->
+  <path d="M388 123 L416 129 L416 232 L402 214 L388 226 Z" fill="#262624"/>
+</svg>
