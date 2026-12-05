@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<!-- Nada sale del dispositivo: la app (y los libros que abre) solo pueden cargar cosas propias. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' blob: data:; script-src 'self'; style-src 'self' 'unsafe-inline' blob:; img-src 'self' blob: data:; font-src 'self' blob: data:; connect-src 'self' blob: data:; worker-src 'self' blob:; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Lector">
+<meta name="theme-color" content="#f7f4ec">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-512.png">
+<link rel="stylesheet" href="styles.css">
+<title>Lector</title>
+</head>
+<body>
+
+<main id="library">
+  <header>
+    <h1>Biblioteca</h1>
+    <button class="btn" id="addBtn">+ Añadir libro</button>
+    <input type="file" id="fileInput" multiple hidden>
+  </header>
+
+  <section id="continue" hidden></section>
+
+  <nav id="sortBar" hidden>
+    <span>Ordenar:</span>
+    <button data-sort="recent">Recientes</button>
+    <button data-sort="title">Título</button>
+    <button data-sort="author">Autor</button>
+  </nav>
+
+  <div id="grid"></div>
+  <p id="empty" hidden>Tu biblioteca está vacía.<br>Pulsa «+ Añadir libro» para traer un libro desde Archivos.<br><small>EPUB, PDF, MOBI, AZW3, FB2, TXT y CBZ (sin DRM)</small></p>
+
+  <footer id="libFoot">
+    <p>Mantén pulsado un libro para borrarlo</p>
+    <p><button id="exportBtn">Guardar copia de la biblioteca</button> · <button id="importBtn">Cargar copia</button></p>
+    <input type="file" id="backupInput" hidden>
+  </footer>
+</main>
+
+<div id="reader" hidden>
+  <div id="stage"></div>
+
+  <div id="topbar">
+    <button class="tb" id="backBtn">‹ Biblioteca</button>
+    <div class="title" id="bookTitle"></div>
+    <button class="tb" id="tocBtn">Índice</button>
+    <button class="tb serif" id="setBtn">Aa</button>
+  </div>
+
+  <div id="settings" class="sheet" hidden>
+    <div class="row"><label>Tema</label>
+      <div class="seg" data-key="theme">
+        <button data-val="paper" class="sw sw-paper">Papel</button>
+        <button data-val="sepia" class="sw sw-sepia">Sepia</button>
+        <button data-val="night" class="sw sw-night">Noche</button>
+      </div></div>
+    <div class="row"><label for="brightR">Brillo</label><input type="range" id="brightR" min="0" max="100"></div>
+    <div class="row"><label for="warmR">Luz cálida</label><input type="range" id="warmR" min="0" max="100"></div>
+    <div class="row flow-only"><label>Letra</label>
+      <div class="seg" data-key="font">
+        <button data-val="iowan" style="font-family:'Iowan Old Style',Georgia,serif">Iowan</button>
+        <button data-val="palatino" style="font-family:Palatino,'Palatino Linotype',serif">Palatino</button>
+        <button data-val="georgia" style="font-family:Georgia,serif">Georgia</button>
+        <button data-val="sans" style="font-family:-apple-system,sans-serif">Sans</button>
+      </div></div>
+    <div class="row flow-only"><label>Tamaño</label>
+      <div class="stepper"><button id="smaller" class="serif" aria-label="Letra más pequeña" style="font-size:14px">A</button><span id="sizeDots"></span><button id="bigger" class="serif" aria-label="Letra más grande" style="font-size:22px">A</button></div></div>
+    <div class="row flow-only"><label>Interlineado</label>
+      <div class="seg" data-key="leading"><button data-val="0">Junto</button><button data-val="1">Normal</button><button data-val="2">Amplio</button></div></div>
+    <div class="row flow-only"><label>Márgenes</label>
+      <div class="seg" data-key="margin"><button data-val="0">Estrechos</button><button data-val="1">Normales</button><button data-val="2">Anchos</button></div></div>
+    <div class="row"><label>Pasar página</label>
+      <div class="seg" data-key="anim"><button data-val="paper">Hoja de papel</button><button data-val="none">Sin animación</button></div></div>
+    <div class="row"><label>En horizontal</label>
+      <div class="seg" data-key="spread"><button data-val="1">Una página</button><button data-val="2">Dos páginas</button></div></div>
+  </div>
+
+  <div id="tocSheet" class="sheet" hidden><div id="toc"></div></div>
+</div>
+
+<div id="dialog" hidden><div class="box"><p id="dialogText"></p><button class="btn" id="dialogOk">Aceptar</button></div></div>
+<div id="toast"></div>
+<div id="warm"></div><div id="dim"></div>
+
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
